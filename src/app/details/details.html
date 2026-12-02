@@ -1,0 +1,29 @@
+@let state = details();
+@if (state.status === 'loading') {
+  <p>Loading housing location…</p>
+} @else if (state.status === 'error') {
+  <p>Could not load this housing location.</p>
+} @else if (state.status === 'loaded' && state.location; as location) {
+  <article>
+    <img
+      class="listing-photo"
+      [src]="location.photo"
+      alt="Exterior photo of {{ location.name }}"
+      crossorigin
+    />
+    <section>
+      <h2 class="listing-heading">{{ location.name }}</h2>
+      <p class="listing-location">{{ location.city }}, {{ location.state }}</p>
+    </section>
+    <section class="listing-features">
+      <h2 class="section-heading">About this housing location</h2>
+      <ul>
+        <li>Units available: {{ location.availableUnits }}</li>
+        <li>Does this location have wifi: {{ location.wifi }}</li>
+        <li>Does this location have laundry: {{ location.laundry }}</li>
+      </ul>
+    </section>
+  </article>
+} @else {
+  <p>Housing location not found.</p>
+}
